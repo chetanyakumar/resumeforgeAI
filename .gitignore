@@ -1,0 +1,97 @@
+# ==========================
+# Python
+# ==========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual Environment
+venv/
+.env/
+.venv/
+
+# ==========================
+# Environment Variables
+# ==========================
+.env
+.env.*
+!.env.example
+
+# ==========================
+# Database
+# ==========================
+*.db
+*.sqlite3
+
+# ==========================
+# Uploads
+# ==========================
+backend/uploads/
+uploads/
+
+# ==========================
+# Logs
+# ==========================
+*.log
+logs/
+
+# ==========================
+# Node / React
+# ==========================
+node_modules/
+dist/
+build/
+.vite/
+.cache/
+
+# ==========================
+# IDE
+# ==========================
+.vscode/
+.idea/
+
+# ==========================
+# OS Files
+# ==========================
+.DS_Store
+Thumbs.db
+
+# ==========================
+# Testing
+# ==========================
+.pytest_cache/
+coverage/
+.coverage
+
+# ==========================
+# API Keys / Secrets
+# ==========================
+*.pem
+*.key
+*.crt
+secrets.json
+
+# ==========================
+# Generated Files
+# ==========================
+*.pdf
+*.docx
+
+# (Optional)
+# Uncomment if generated resumes should NOT be pushed
+# backend/exports/
+# exports/
+
+# ==========================
+# Temporary Files
+# ==========================
+*.tmp
+*.temp

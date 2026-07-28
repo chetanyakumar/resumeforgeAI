@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ candidate_name }} - Tech FAANG Resume</title>
+<style>
+  @page { size: A4; margin: 12mm 15mm; }
+  body { font-family: 'Roboto', 'Segoe UI', Tahoma, sans-serif; color: #111; line-height: 1.38; font-size: 9.8pt; margin: 0; padding: 0; }
+  .name { font-size: 22pt; font-weight: 800; text-align: center; margin: 0 0 2px 0; color: #1a0dab; }
+  .links { text-align: center; font-size: 9pt; color: #3c4043; margin-bottom: 12px; }
+  .links a { color: #1a0dab; text-decoration: none; }
+  .section-hdr { font-size: 10.5pt; font-weight: 700; text-transform: uppercase; color: #1a0dab; border-bottom: 1.5px solid #1a0dab; margin: 10px 0 6px 0; padding-bottom: 1px; }
+  .item-title { font-weight: 700; color: #000; }
+  .item-sub { font-weight: 600; color: #3c4043; }
+  .date { float: right; font-weight: 500; color: #5f6368; }
+  ul { margin: 3px 0 6px 0; padding-left: 16px; }
+  li { margin-bottom: 2.5px; }
+  .tech-tag { font-family: monospace; font-size: 9pt; color: #202124; }
+</style>
+</head>
+<body>
+  <div class="name">{{ candidate_name }}</div>
+  <div class="links">
+    {% if email %}{{ email }} • {% endif %}
+    {% if phone %}{{ phone }} • {% endif %}
+    {% if location %}{{ location }} • {% endif %}
+    {% if linkedin %}{{ linkedin }} • {% endif %}
+    {% if github %}{{ github }}{% endif %}
+  </div>
+
+  {% if summary %}
+  <div class="section-hdr">SUMMARY</div>
+  <div>{{ summary }}</div>
+  {% endif %}
+
+  {% if technical_skills or tools %}
+  <div class="section-hdr">TECHNICAL SKILLS</div>
+  {% if technical_skills %}<div><strong>Languages & Frameworks:</strong> <span class="tech-tag">{{ technical_skills|join(', ') }}</span></div>{% endif %}
+  {% if tools %}<div><strong>Developer Tools & Cloud:</strong> <span class="tech-tag">{{ tools|join(', ') }}</span></div>{% endif %}
+  {% endif %}
+
+  {% if experience %}
+  <div class="section-hdr">EXPERIENCE</div>
+  {% for job in experience %}
+  <div style="page-break-inside:avoid; margin-bottom:8px;">
+    <span class="date">{{ job.start_date }} – {{ job.end_date or 'Present' }}</span>
+    <span class="item-title">{{ job.company }}</span> — <span class="item-sub">{{ job.job_title }}</span>
+    {% if job.bullets %}
+    <ul>
+      {% for bullet in job.bullets %}<li>{{ bullet }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  {% if projects %}
+  <div class="section-hdr">PROJECTS</div>
+  {% for proj in projects %}
+  <div style="page-break-inside:avoid; margin-bottom:8px;">
+    <span class="item-title">{{ proj.name }}</span>
+    {% if proj.technologies %}<span class="tech-tag"> | {{ proj.technologies|join(', ') }}</span>{% endif %}
+    {% if proj.bullets %}
+    <ul>
+      {% for bullet in proj.bullets %}<li>{{ bullet }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  {% if education %}
+  <div class="section-hdr">EDUCATION</div>
+  {% for edu in education %}
+  <div>
+    <span class="date">{{ edu.start_date }} – {{ edu.end_date }}</span>
+    <span class="item-title">{{ edu.institution }}</span> — <span class="item-sub">{{ edu.degree }}</span>
+  </div>
+  {% endfor %}
+  {% endif %}
+</body>
+</html>

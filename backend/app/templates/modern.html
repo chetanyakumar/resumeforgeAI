@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ candidate_name }} - Resume</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 18mm 18mm; }
+  body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1e293b; line-height: 1.45; font-size: 10.5pt; margin: 0; padding: 0; }
+  .header { border-bottom: 2px solid #6d28d9; padding-bottom: 12px; margin-bottom: 16px; }
+  .name { font-size: 22pt; font-weight: 800; color: #0f172a; margin: 0 0 6px 0; text-transform: uppercase; tracking: 0.5px; }
+  .contact { font-size: 9.5pt; color: #475569; margin: 0; }
+  .contact span { margin-right: 12px; }
+  .section { margin-bottom: 16px; page-break-inside: avoid; }
+  .section-title { font-size: 11pt; font-weight: 700; color: #6d28d9; text-transform: uppercase; letter-spacing: 0.8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 3px; margin: 0 0 8px 0; }
+  .summary { font-size: 10pt; color: #334155; }
+  .job, .project { margin-bottom: 12px; page-break-inside: avoid; }
+  .job-header, .project-header { display: flex; justify-content: space-between; font-weight: 700; color: #0f172a; font-size: 10.5pt; }
+  .job-sub { font-size: 9.5pt; font-weight: 600; color: #6d28d9; margin-bottom: 4px; }
+  ul { margin: 4px 0 0 0; padding-left: 18px; }
+  li { margin-bottom: 3px; font-size: 10pt; color: #334155; }
+  .skills-group { margin-bottom: 6px; }
+  .skills-label { font-weight: 700; color: #0f172a; }
+  @media print {
+    body { width: 100%; margin: 0; padding: 0; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1 class="name">{{ candidate_name }}</h1>
+    <p class="contact">
+      {% if email %}<span>{{ email }}</span>{% endif %}
+      {% if phone %}<span>{{ phone }}</span>{% endif %}
+      {% if location %}<span>{{ location }}</span>{% endif %}
+      {% if linkedin %}<span>{{ linkedin }}</span>{% endif %}
+      {% if github %}<span>{{ github }}</span>{% endif %}
+    </p>
+  </div>
+
+  {% if summary %}
+  <div class="section">
+    <div class="section-title">Professional Summary</div>
+    <div class="summary">{{ summary }}</div>
+  </div>
+  {% endif %}
+
+  {% if technical_skills or tools %}
+  <div class="section">
+    <div class="section-title">Skills & Technologies</div>
+    {% if technical_skills %}
+    <div class="skills-group"><span class="skills-label">Technical Skills:</span> {{ technical_skills|join(', ') }}</div>
+    {% endif %}
+    {% if tools %}
+    <div class="skills-group"><span class="skills-label">Tools & Platforms:</span> {{ tools|join(', ') }}</div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if experience %}
+  <div class="section">
+    <div class="section-title">Professional Experience</div>
+    {% for job in experience %}
+    <div class="job">
+      <div class="job-header">
+        <span>{{ job.job_title }}</span>
+        <span>{{ job.start_date }} – {{ job.end_date or 'Present' }}</span>
+      </div>
+      <div class="job-sub">{{ job.company }}</div>
+      {% if job.bullets %}
+      <ul>
+        {% for bullet in job.bullets %}
+        <li>{{ bullet }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if projects %}
+  <div class="section">
+    <div class="section-title">Technical Projects</div>
+    {% for proj in projects %}
+    <div class="project">
+      <div class="project-header">
+        <span>{{ proj.name }}</span>
+        {% if proj.technologies %}<span>[{{ proj.technologies|join(', ') }}]</span>{% endif %}
+      </div>
+      {% if proj.description %}<p style="margin:2px 0; font-style:italic;">{{ proj.description }}</p>{% endif %}
+      {% if proj.bullets %}
+      <ul>
+        {% for bullet in proj.bullets %}
+        <li>{{ bullet }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if education %}
+  <div class="section">
+    <div class="section-title">Education</div>
+    {% for edu in education %}
+    <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+      <div><strong>{{ edu.degree }}</strong> – {{ edu.institution }}</div>
+      <div>{{ edu.start_date }} – {{ edu.end_date }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</body>
+</html>

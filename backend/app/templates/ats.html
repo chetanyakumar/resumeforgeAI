@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ candidate_name }} - Ultra ATS Resume</title>
+<style>
+  @page { size: A4; margin: 15mm; }
+  body { font-family: Arial, sans-serif; color: #000000; line-height: 1.35; font-size: 10pt; margin: 0; padding: 0; }
+  h1 { font-size: 18pt; font-weight: bold; text-align: center; margin: 0 0 4px 0; text-transform: uppercase; }
+  .contact { text-align: center; font-size: 9pt; margin-bottom: 14px; }
+  h2 { font-size: 10.5pt; font-weight: bold; text-transform: uppercase; border-bottom: 1px solid #000; margin: 12px 0 6px 0; padding-bottom: 1px; }
+  .row { display: flex; justify-content: space-between; font-weight: bold; }
+  ul { margin: 3px 0 6px 0; padding-left: 18px; }
+  li { margin-bottom: 2px; }
+</style>
+</head>
+<body>
+  <h1>{{ candidate_name }}</h1>
+  <div class="contact">
+    {% if email %}{{ email }} | {% endif %}
+    {% if phone %}{{ phone }} | {% endif %}
+    {% if location %}{{ location }} | {% endif %}
+    {% if linkedin %}{{ linkedin }}{% endif %}
+  </div>
+
+  {% if summary %}
+  <h2>PROFESSIONAL SUMMARY</h2>
+  <div>{{ summary }}</div>
+  {% endif %}
+
+  {% if technical_skills %}
+  <h2>TECHNICAL SKILLS</h2>
+  <div><strong>Skills:</strong> {{ technical_skills|join(', ') }}</div>
+  {% if tools %}<div><strong>Tools:</strong> {{ tools|join(', ') }}</div>{% endif %}
+  {% endif %}
+
+  {% if experience %}
+  <h2>WORK EXPERIENCE</h2>
+  {% for job in experience %}
+  <div style="page-break-inside:avoid; margin-bottom:8px;">
+    <div class="row">
+      <span>{{ job.company }} — {{ job.job_title }}</span>
+      <span>{{ job.start_date }} – {{ job.end_date or 'Present' }}</span>
+    </div>
+    {% if job.bullets %}
+    <ul>
+      {% for bullet in job.bullets %}<li>{{ bullet }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  {% if projects %}
+  <h2>PROJECTS</h2>
+  {% for proj in projects %}
+  <div style="page-break-inside:avoid; margin-bottom:8px;">
+    <div class="row">
+      <span>{{ proj.name }}</span>
+      {% if proj.technologies %}<span>{{ proj.technologies|join(', ') }}</span>{% endif %}
+    </div>
+    {% if proj.bullets %}
+    <ul>
+      {% for bullet in proj.bullets %}<li>{{ bullet }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  {% if education %}
+  <h2>EDUCATION</h2>
+  {% for edu in education %}
+  <div class="row">
+    <span>{{ edu.institution }} — {{ edu.degree }}</span>
+    <span>{{ edu.start_date }} – {{ edu.end_date }}</span>
+  </div>
+  {% endfor %}
+  {% endif %}
+</body>
+</html>

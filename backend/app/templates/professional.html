@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ candidate_name }} - Professional Resume</title>
+<style>
+  @page { size: A4; margin: 18mm; }
+  body { font-family: 'Georgia', serif; color: #111827; line-height: 1.5; font-size: 10.5pt; margin: 0; padding: 0; }
+  .header { text-align: center; border-bottom: 2px double #1e3a8a; padding-bottom: 10px; margin-bottom: 16px; }
+  .name { font-size: 24pt; font-weight: 700; color: #1e3a8a; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 4px 0; }
+  .contact { font-size: 9.5pt; font-family: sans-serif; color: #4b5563; }
+  .section { margin-bottom: 16px; page-break-inside: avoid; }
+  .section-title { font-size: 11pt; font-weight: 700; color: #1e3a8a; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #1e3a8a; margin-bottom: 8px; padding-bottom: 2px; font-family: sans-serif; }
+  .job-title { font-weight: 700; color: #111827; font-size: 10.5pt; }
+  .company { font-style: italic; color: #374151; font-size: 10pt; }
+  .date { float: right; font-family: sans-serif; font-size: 9.5pt; color: #4b5563; }
+  ul { margin: 4px 0 10px 0; padding-left: 18px; }
+  li { margin-bottom: 3px; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="name">{{ candidate_name }}</div>
+    <div class="contact">
+      {% if email %}{{ email }} • {% endif %}
+      {% if phone %}{{ phone }} • {% endif %}
+      {% if location %}{{ location }} • {% endif %}
+      {% if linkedin %}{{ linkedin }}{% endif %}
+    </div>
+  </div>
+
+  {% if summary %}
+  <div class="section">
+    <div class="section-title">Executive Summary</div>
+    <div style="font-style:italic;">{{ summary }}</div>
+  </div>
+  {% endif %}
+
+  {% if technical_skills %}
+  <div class="section">
+    <div class="section-title">Areas of Expertise</div>
+    <div><strong style="font-family:sans-serif;">Core Competencies:</strong> {{ technical_skills|join(' • ') }}</div>
+    {% if tools %}<div><strong style="font-family:sans-serif;">Tools & Systems:</strong> {{ tools|join(' • ') }}</div>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if experience %}
+  <div class="section">
+    <div class="section-title">Professional Experience</div>
+    {% for job in experience %}
+    <div style="margin-bottom:12px; page-break-inside:avoid;">
+      <span class="date">{{ job.start_date }} – {{ job.end_date or 'Present' }}</span>
+      <span class="job-title">{{ job.job_title }}</span> — <span class="company">{{ job.company }}</span>
+      {% if job.bullets %}
+      <ul>
+        {% for bullet in job.bullets %}<li>{{ bullet }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if projects %}
+  <div class="section">
+    <div class="section-title">Key Projects</div>
+    {% for proj in projects %}
+    <div style="margin-bottom:10px; page-break-inside:avoid;">
+      <span class="job-title">{{ proj.name }}</span>
+      {% if proj.technologies %}<span style="font-size:9pt; font-family:sans-serif; color:#4b5563;"> ({{ proj.technologies|join(', ') }})</span>{% endif %}
+      {% if proj.bullets %}
+      <ul>
+        {% for bullet in proj.bullets %}<li>{{ bullet }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if education %}
+  <div class="section">
+    <div class="section-title">Education</div>
+    {% for edu in education %}
+    <div>
+      <span class="date">{{ edu.start_date }} – {{ edu.end_date }}</span>
+      <strong>{{ edu.degree }}</strong>, {{ edu.institution }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</body>
+</html>
